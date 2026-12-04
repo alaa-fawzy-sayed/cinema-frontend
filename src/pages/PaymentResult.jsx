@@ -9,14 +9,14 @@ export default function PaymentResult() {
   const blocked = paid === "blocked";
   const title = ok ? "Payment successful" : blocked ? "Payment failed 3 times" : "Payment failed";
   const text = {
-    success: `Your seats are confirmed. Ticket ${lastBooking?.ticketId}, payment ${lastBooking?.paymentId}. Confirmation for ${user?.email}${user?.phone ? " and " + user.phone : ""} is prepared. Demo only: no real email or SMS is sent without the backend.`,
+    success: `Your seats are confirmed. ${lastBooking?.tickets.length} ticket(s), one per seat, payment ${lastBooking?.paymentId}. Confirmation for ${user?.email}${user?.phone ? " and " + user.phone : ""} is prepared. Demo only: no real email or SMS is sent without the backend.`,
     failed: `Your card was declined. ${MAX_ATTEMPTS - attempts} attempt(s) left. Failed attempts are saved.`,
-    blocked: "You used all 3 attempts. The booking was cancelled and the seats were released.",
+    blocked: "You used all 3 attempts. The booking was CANCELLED and the seats were released. Choose your seats again.",
   }[paid];
   const next = ok
     ? { to: "/ticket", label: "View my ticket" }
     : blocked
-      ? { to: "/movies", label: "Back to movies" }
+      ? { to: "/seats", label: "Back to seat selection" }
       : { to: "/payment", label: "Try again" };
 
   return (

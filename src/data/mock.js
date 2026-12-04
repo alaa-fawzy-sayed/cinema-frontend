@@ -91,10 +91,13 @@ export const shows = [
   { id: 107, movieId: 5, hall: "Hall 3", date: "Sun 6 Dec", time: "17:00", price: 110 },
   { id: 108, movieId: 6, hall: "Hall 2", date: "Sun 6 Dec", time: "14:00", price: 90 },
 ];
+// One ticket per seat, each with its own QR value (ERD: Ticket has booking, show, seat and a unique qr_code).
+export const tickets = (no, seatList) =>
+  seatList.map((seat, i) => ({ id: `TK-${no}-${i + 1}`, seat, qr: `QR-${no}-${i + 1}` }));
 export const history = [
   {
     id: "BK-1042",
-    ticketId: "TK-1042",
+    tickets: tickets("1042", ["B4", "B5"]),
     paymentId: "PAY-1042",
     showId: null,
     userEmail: "demo@cinemax.com",
@@ -107,7 +110,7 @@ export const history = [
   },
   {
     id: "BK-1017",
-    ticketId: "TK-1017",
+    tickets: [],
     paymentId: "PAY-1017",
     showId: null,
     userEmail: "demo@cinemax.com",
@@ -125,7 +128,7 @@ export const history = [
     ["BK-1038", "Interstellar", "Sun 29 Nov, 17:00", ["E2", "E3"], 220],
   ].map(([id, movie, date, seatList, total]) => ({
     id,
-    ticketId: "TK-" + id.slice(3),
+    tickets: tickets(id.slice(3), seatList),
     paymentId: "PAY-" + id.slice(3),
     showId: null,
     userEmail: "guest@mail.com",

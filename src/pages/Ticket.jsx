@@ -5,41 +5,41 @@ import Poster from "../components/Poster";
 import QrCode from "../components/QrCode";
 
 export default function Ticket() {
-  const { show, seats, user, movieOf, lastBooking } = useBooking();
+  const { show, user, movieOf, lastBooking } = useBooking();
   const movie = movieOf(show);
-  const details = [
-    ["Date", show.date],
-    ["Time", show.time],
-    ["Hall", show.hall],
-    ["Seats", seats.join(", ")],
-    ["Payment", lastBooking?.paymentId],
-  ];
-
   return (
     <section>
       <Steps current={3} />
-      <div className="ticket">
-        <div className="t-poster">
-          <Poster movie={movie} />
-        </div>
-        <div className="t-main">
-          <p className="eyebrow">E-TICKET · {lastBooking?.ticketId} · {lastBooking?.id}</p>
-          <h2>{movie.title}</h2>
-          <div className="t-grid">
-            {details.map(([label, value]) => (
-              <div key={label}>
-                <small>{label}</small>
-                <b>{value}</b>
-              </div>
-            ))}
+      {lastBooking?.tickets.map((t) => (
+        <div className="ticket" key={t.id}>
+          <div className="t-poster">
+            <Poster movie={movie} />
           </div>
-          <p className="muted">{user?.name}</p>
+          <div className="t-main">
+            <p className="eyebrow">E-TICKET · {t.id} · {lastBooking.id}</p>
+            <h2>{movie.title}</h2>
+            <div className="t-grid">
+              {[
+                ["Date", show.date],
+                ["Time", show.time],
+                ["Hall", show.hall],
+                ["Seat", t.seat],
+                ["Payment", lastBooking.paymentId],
+              ].map(([label, value]) => (
+                <div key={label}>
+                  <small>{label}</small>
+                  <b>{value}</b>
+                </div>
+              ))}
+            </div>
+            <p className="muted">{user?.name}</p>
+          </div>
+          <div className="t-qr">
+            <QrCode value={[t.qr, t.id, lastBooking.id, movie.title, show.date, show.time, t.seat].join("|")} />
+            <small>Scan at entrance</small>
+          </div>
         </div>
-        <div className="t-qr">
-          <QrCode value={[lastBooking?.ticketId, lastBooking?.id, movie.title, show.date, show.time, seats.join("+")].join("|")} />
-          <small>Scan at entrance</small>
-        </div>
-      </div>
+      ))}
       <p className="muted center">
         <Mail size={14} /> A copy was sent to {user?.email}{user?.phone ? ` and ${user.phone}` : ""} (demo: nothing is really sent).
       </p>

@@ -4,7 +4,7 @@ import { Timer } from "lucide-react";
 import { useBooking } from "../context/useBooking";
 // Shows the 10 minute seat hold. When it reaches 0 the seats are released.
 export default function Countdown() {
-  const { lockEnd, resetBooking } = useBooking();
+  const { lockEnd, cancelCurrent } = useBooking();
   const nav = useNavigate();
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
@@ -14,9 +14,9 @@ export default function Countdown() {
   const left = lockEnd ? Math.max(0, Math.floor((lockEnd - now) / 1000)) : null;
   useEffect(() => {
     if (left === 0) {
-      resetBooking();
+      cancelCurrent({ record: true }); // booking CANCELLED, seats released, back to seat selection
       alert("Your 10 minute seat hold expired. Seats were released.");
-      nav("/movies");
+      nav("/seats");
     }
   }, [left]); // eslint-disable-line
   if (left === null) return null;

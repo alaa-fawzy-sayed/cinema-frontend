@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Calendar, MapPin } from "lucide-react";
 import { useBooking } from "../context/useBooking";
@@ -8,9 +9,12 @@ import Poster from "../components/Poster";
 import SeatMap from "../components/SeatMap";
 
 export default function Seats() {
-  const { show, seats, setSeats, movieOf, hallOf, takenFor } = useBooking();
+  const { show, seats, setSeats, movieOf, hallOf, takenFor, createBooking, cancelCurrent } = useBooking();
   const nav = useNavigate();
   const movie = movieOf(show);
+
+  // Coming back here releases the seats of an unpaid booking so they can be changed.
+  useEffect(() => cancelCurrent({ record: false }), []); // eslint-disable-line
 
   const toggle = (id) => {
     if (seats.includes(id)) return setSeats(seats.filter((s) => s !== id));
@@ -66,7 +70,10 @@ export default function Seats() {
             <span>EGP {seats.length * show.price}</span>
           </p>
           <Countdown />
-          <button className="btn block" disabled={!seats.length} onClick={() => nav("/summary")}>
+          <button className="btn block" disabled={!seats.length} onClick={() => {
+              createBooking(); // locks the seats for 10 minutes
+              nav("/summary");
+            }}>
             Continue
           </button>
         </aside>

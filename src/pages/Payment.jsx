@@ -1,7 +1,9 @@
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Lock } from "lucide-react";
+import { Lock, Tag } from "lucide-react";
 import { useBooking } from "../context/useBooking";
 import { MAX_ATTEMPTS } from "../constants";
+import { promoCodes } from "../data/mock";
 import useForm from "../hooks/useForm";
 import { isCardNumber, isCvv, isFutureExpiry } from "../utils/validators";
 import Steps from "../components/Steps";
@@ -22,19 +24,18 @@ export default function Payment() {
     show,
     seats,
     discount,
+    setDiscount,
     setPaid,
     attempts,
     setAttempts,
-    resetBooking,
-    movieOf,
-    bookings,
-    setBookings,
+    current,
+    cancelCurrent,
+    confirmBooking,
     payments,
     setPayments,
-    setLastBooking,
-    addTaken,
-    user,
   } = useBooking();
+  const [code, setCode] = useState("");
+  const [promoMsg, setPromoMsg] = useState("");
   const nav = useNavigate();
   const { values, bind, error, submit } = useForm({ number: "", name: "", exp: "", cvv: "" });
   const total = Math.round(seats.length * show.price * (1 - discount / 100));
@@ -43,9 +44,15 @@ export default function Payment() {
     setPaid(status);
     nav("/result");
   };
-  // Every attempt is saved as a Payment record (ID, amount, status), failed ones too.
+  // Promo code is optional and belongs to Make Payment (use case "extend").
+  const applyCode = () => {
+    const percent = promoCodes[code.trim().toUpperCase()] || 0;
+    setDiscount(percent);
+    setPromoMsg(percent ? `Code applied: ${percent}% off` : "Invalid code");
+  };
+  // Every attempt is saved as a Payment record (ID, booking, amount, method, SUCCESS / FAILED), failed ones too.
   const record = (status, id) => {
-    const payment = { id, amount: total, status, at: new Date().toLocaleString() };
+    const payment = { id, bookingId: current?.id, amount: total, method: "Card", status, at: new Date().toLocaleString() };
     setPayments((list) => [payment, ...list]);
     return payment;
   };
@@ -57,28 +64,11 @@ export default function Payment() {
       const used = attempts + 1;
       setAttempts(used);
       if (used < MAX_ATTEMPTS) return finish("failed");
-      resetBooking(); // 3 failed attempts: booking cancelled, seats released
+      cancelCurrent({ record: true }); // 3 failed attempts: seats released, booking CANCELLED
       return finish("blocked");
     }
-    record("Paid", paymentId);
-    const no = Math.max(...bookings.map((b) => +b.id.slice(3))) + 1;
-    const booking = {
-      id: "BK-" + no,
-      ticketId: "TK-" + no,
-      paymentId,
-      showId: show.id,
-      userEmail: user.email,
-      movie: movieOf(show).title,
-      date: `${show.date}, ${show.time}`,
-      hall: show.hall,
-      seats: seats.join(", "),
-      seatList: seats,
-      total,
-      status: "Confirmed",
-    };
-    setBookings([booking, ...bookings]);
-    setLastBooking(booking);
-    addTaken(show.id, seats);
+    record("Success", paymentId);
+    confirmBooking(paymentId, total); // booking CONFIRMED, one ticket per seat
     finish("success");
   };
 
@@ -94,6 +84,24 @@ export default function Payment() {
       <div className="two-col pay">
         <form className="card form nomargin" onSubmit={submit(validate, pay)} noValidate>
           <h2>Payment details</h2>
+          <div className="promo">
+            <Tag size={16} />
+            <input
+              aria-label="Promo code"
+              placeholder="Promo code (optional, try CINEMA10)"
+              value={code}
+              onChange={(e) => setCode(e.target.value)}
+              onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), applyCode())}
+            />
+            <button type="button" className="btn small" onClick={applyCode}>
+              Apply
+            </button>
+          </div>
+          {promoMsg && (
+            <p className={discount ? "ok" : "error"} role="status">
+              {promoMsg}
+            </p>
+          )}
           <p className="muted">
             Attempt {attempts + 1} of {MAX_ATTEMPTS} · <Countdown />
           </p>

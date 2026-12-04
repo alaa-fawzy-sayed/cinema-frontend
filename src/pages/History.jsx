@@ -4,7 +4,7 @@ import DataTable from "../components/ui/DataTable";
 import StatusTag from "../components/ui/StatusTag";
 
 export default function History() {
-  const { bookings, setBookings, user, releaseTaken, payments, setPayments } = useBooking();
+  const { bookings, setBookings, user, releaseTaken } = useBooking();
   const mine = bookings.filter((b) => b.userEmail === user.email);
 
   const cancel = (id) => {
@@ -12,7 +12,6 @@ export default function History() {
     const b = bookings.find((x) => x.id === id);
     const refundId = "RF-" + b.id.slice(3);
     setBookings(bookings.map((x) => (x.id === id ? { ...x, status: "Cancelled", refund: x.total, refundId } : x)));
-    setPayments(payments.map((p) => (p.id === b.paymentId ? { ...p, status: "Refunded" } : p)));
     if (b.showId) releaseTaken(b.showId, b.seatList); // the seats are free again
   };
 
@@ -21,7 +20,7 @@ export default function History() {
     { head: "Movie", cell: (b) => b.movie },
     { head: "Date", cell: (b) => b.date },
     { head: "Seats", cell: (b) => b.seats },
-    { head: "Ticket / Payment", cell: (b) => `${b.ticketId} / ${b.paymentId}` },
+    { head: "Tickets / Payment", cell: (b) => `${b.tickets.length} / ${b.paymentId || "-"}` },
     { head: "Total", cell: (b) => `EGP ${b.total}` },
     {
       head: "Status",
