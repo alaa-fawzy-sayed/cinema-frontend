@@ -13,6 +13,7 @@ import Payment from "./pages/Payment";
 import PaymentResult from "./pages/PaymentResult";
 import Ticket from "./pages/Ticket";
 import History from "./pages/History";
+import Account from "./pages/Account";
 import AdminMovies from "./pages/AdminMovies";
 import AdminShows from "./pages/AdminShows";
 import AdminReports from "./pages/AdminReports";
@@ -30,6 +31,7 @@ const routes = [
   { path: "/result", page: PaymentResult, access: "customer", step: "payment" },
   { path: "/ticket", page: Ticket, access: "customer", step: "ticket" },
   { path: "/history", page: History, access: "customer" },
+  { path: "/account", page: Account, access: "customer" },
   { path: "/admin/movies", page: AdminMovies, access: "admin" },
   { path: "/admin/shows", page: AdminShows, access: "admin" },
   { path: "/admin/reports", page: AdminReports, access: "admin" },

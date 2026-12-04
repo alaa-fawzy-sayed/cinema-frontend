@@ -60,3 +60,10 @@ React + Vite frontend for the cinema booking project (13 pages). Uses sample dat
 - Login with any email and password. An email starting with "admin" gets the admin pages.
 - Promo codes: CINEMA10 (10%), STUDENT20 (20%).
 - A card number ending in 0000 simulates a declined payment (3 attempts max).
+
+## Demo accounts (sample data, in the browser only)
+
+- Customer: demo@cinemax.com / demo12345
+- Admin: admin@cinemax.com / admin12345
+
+New accounts from the Register page and profile edits (Manage Account) live in memory and reset on refresh.

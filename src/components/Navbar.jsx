@@ -24,9 +24,9 @@ export default function Navbar() {
           {user?.role === "admin" && <NavLink to="/admin/movies">Admin</NavLink>}
           {user ? (
             <>
-              <span className="user">
+              <NavLink to="/account" className="user" title="Manage account">
                 <i className="avatar">{user.name[0]?.toUpperCase()}</i> {user.name}
-              </span>
+              </NavLink>
               <button
                 className="btn small ghost"
                 onClick={() => {

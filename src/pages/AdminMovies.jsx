@@ -1,4 +1,5 @@
 import { useBooking } from "../context/useBooking";
+import { useState } from "react";
 import AdminTabs from "../components/admin/AdminTabs";
 import MovieForm from "../components/admin/MovieForm";
 import DataTable from "../components/ui/DataTable";
@@ -6,12 +7,10 @@ import DataTable from "../components/ui/DataTable";
 export default function AdminMovies() {
   const { movies, setMovies, shows, setShows } = useBooking();
 
-  const edit = (movie) => {
-    const title = prompt("Movie title", movie.title);
-    if (title === null || !title.trim()) return;
-    const duration = prompt("Duration (minutes)", movie.duration);
-    if (!(+duration > 0)) return;
-    setMovies(movies.map((m) => (m.id === movie.id ? { ...m, title: title.trim(), duration: +duration } : m)));
+  const [editing, setEditing] = useState(null);
+  const saveEdit = (movie) => {
+    setMovies(movies.map((m) => (m.id === movie.id ? movie : m)));
+    setEditing(null);
   };
   const remove = (movie) => {
     if (!confirm(`Delete "${movie.title}" and its shows?`)) return;
@@ -27,7 +26,7 @@ export default function AdminMovies() {
       head: "",
       cell: (m) => (
         <>
-          <button className="btn small ghost" onClick={() => edit(m)}>
+          <button className="btn small ghost" onClick={() => setEditing(m)}>
             Edit
           </button>{" "}
           <button className="btn small danger" onClick={() => remove(m)}>
@@ -42,7 +41,11 @@ export default function AdminMovies() {
     <section>
       <AdminTabs />
       <h1 className="page-title">Manage movies</h1>
-      <MovieForm onAdd={(movie) => setMovies([...movies, movie])} />
+      {editing ? (
+        <MovieForm key={editing.id} movie={editing} onSave={saveEdit} onCancel={() => setEditing(null)} />
+      ) : (
+        <MovieForm onSave={(movie) => setMovies([...movies, movie])} />
+      )}
       <DataTable columns={columns} rows={movies} />
     </section>
   );

@@ -18,8 +18,23 @@ const validate = (v) => {
 };
 
 export default function Payment() {
-  const { show, seats, discount, setPaid, attempts, setAttempts, resetBooking, movieOf, bookings, setBookings } =
-    useBooking();
+  const {
+    show,
+    seats,
+    discount,
+    setPaid,
+    attempts,
+    setAttempts,
+    resetBooking,
+    movieOf,
+    bookings,
+    setBookings,
+    payments,
+    setPayments,
+    setLastBooking,
+    addTaken,
+    user,
+  } = useBooking();
   const nav = useNavigate();
   const { values, bind, error, submit } = useForm({ number: "", name: "", exp: "", cvv: "" });
   const total = Math.round(seats.length * show.price * (1 - discount / 100));
@@ -28,24 +43,42 @@ export default function Payment() {
     setPaid(status);
     nav("/result");
   };
+  // Every attempt is saved as a Payment record (ID, amount, status), failed ones too.
+  const record = (status, id) => {
+    const payment = { id, amount: total, status, at: new Date().toLocaleString() };
+    setPayments((list) => [payment, ...list]);
+    return payment;
+  };
   const pay = ({ number }) => {
+    const paymentId = "PAY-" + (2001 + payments.length);
     // Demo rule: a card ending in 0000 is declined (the real payment gateway decides later).
     if (number.endsWith("0000")) {
+      record("Failed", paymentId);
       const used = attempts + 1;
       setAttempts(used);
       if (used < MAX_ATTEMPTS) return finish("failed");
       resetBooking(); // 3 failed attempts: booking cancelled, seats released
       return finish("blocked");
     }
+    record("Paid", paymentId);
+    const no = Math.max(...bookings.map((b) => +b.id.slice(3))) + 1;
     const booking = {
-      id: "BK-" + (1043 + bookings.length),
+      id: "BK-" + no,
+      ticketId: "TK-" + no,
+      paymentId,
+      showId: show.id,
+      userEmail: user.email,
       movie: movieOf(show).title,
       date: `${show.date}, ${show.time}`,
+      hall: show.hall,
       seats: seats.join(", "),
+      seatList: seats,
       total,
       status: "Confirmed",
     };
     setBookings([booking, ...bookings]);
+    setLastBooking(booking);
+    addTaken(show.id, seats);
     finish("success");
   };
 

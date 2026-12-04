@@ -105,3 +105,39 @@
 .footer b {
   color: var(--red);
 }
+
+.addbar.edit {
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  padding: 12px;
+}
+.addbar .wide {
+  flex-basis: 100%;
+}
+.hallcap {
+  width: 80px;
+  margin: 0 6px;
+  padding: 6px 8px;
+  display: inline-block;
+}
+a.user {
+  text-decoration: none;
+  color: inherit;
+}
+.stat.hall {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.two-col.account {
+  align-items: start;
+}
+.stat.hall {
+  flex-direction: row;
+  justify-content: center;
+}
+.account .form {
+  max-width: none;
+  width: 100%;
+}

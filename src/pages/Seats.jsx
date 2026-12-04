@@ -8,7 +8,7 @@ import Poster from "../components/Poster";
 import SeatMap from "../components/SeatMap";
 
 export default function Seats() {
-  const { show, seats, setSeats, movieOf } = useBooking();
+  const { show, seats, setSeats, movieOf, hallOf, takenFor } = useBooking();
   const nav = useNavigate();
   const movie = movieOf(show);
 
@@ -26,7 +26,7 @@ export default function Seats() {
           <div className="screen">
             <span>SCREEN</span>
           </div>
-          <SeatMap selected={seats} onToggle={toggle} />
+          <SeatMap capacity={hallOf(show)?.capacity || 40} taken={takenFor(show)} selected={seats} onToggle={toggle} />
           <div className="legend">
             <span>
               <i className="seat" /> Available

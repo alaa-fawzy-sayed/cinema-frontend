@@ -7,15 +7,17 @@ import Field from "../components/ui/Field";
 import FormError from "../components/ui/FormError";
 
 export default function Login() {
-  const { setUser } = useBooking();
+  const { setUser, users } = useBooking();
   const nav = useNavigate();
   const from = useLocation().state?.from || "/movies";
-  const { bind, error, submit } = useForm({ email: "", password: "" });
+  const { bind, error, setError, submit } = useForm({ email: "", password: "" });
 
   const validate = (v) => (!isEmail(v.email) ? "Enter a valid email" : !v.password ? "Password is required" : null);
-  // DEMO ONLY: the real check comes from the backend. Emails starting with "admin" get the admin role.
-  const login = ({ email }) => {
-    setUser({ name: email.split("@")[0], email, role: email.startsWith("admin") ? "admin" : "customer" });
+  // DEMO ONLY: accounts live in the browser. The real check (password hash, role) comes from the backend.
+  const login = ({ email, password }) => {
+    const found = users.find((u) => u.email.toLowerCase() === email.trim().toLowerCase() && u.password === password);
+    if (!found) return setError("Wrong email or password");
+    setUser({ name: found.name, email: found.email, phone: found.phone, role: found.role });
     nav(from, { replace: true });
   };
 
@@ -38,7 +40,9 @@ export default function Login() {
         <p className="muted">
           New here? <Link to="/register">Create account</Link>
         </p>
-        <p className="muted small">Demo: use an email starting with "admin" to see the admin pages.</p>
+        <p className="muted small">
+          Demo accounts: demo@cinemax.com / demo12345 (customer), admin@cinemax.com / admin12345 (admin).
+        </p>
       </form>
     </div>
   );

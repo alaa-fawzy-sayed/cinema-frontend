@@ -91,37 +91,76 @@ export const shows = [
   { id: 107, movieId: 5, hall: "Hall 3", date: "Sun 6 Dec", time: "17:00", price: 110 },
   { id: 108, movieId: 6, hall: "Hall 2", date: "Sun 6 Dec", time: "14:00", price: 90 },
 ];
-export const takenSeats = ["A3", "A4", "B5", "C2", "C6", "D4", "E1", "E2"];
-export const seatRows = ["A", "B", "C", "D", "E"];
-export const seatCols = [1, 2, 3, 4, 5, 6, 7, 8];
 export const history = [
   {
     id: "BK-1042",
+    ticketId: "TK-1042",
+    paymentId: "PAY-1042",
+    showId: null,
+    userEmail: "demo@cinemax.com",
     movie: "The Batman",
     date: "Sat 28 Nov, 20:00",
     seats: "B4, B5",
+    seatList: ["B4", "B5"],
     total: 260,
     status: "Confirmed",
   },
   {
     id: "BK-1017",
+    ticketId: "TK-1017",
+    paymentId: "PAY-1017",
+    showId: null,
+    userEmail: "demo@cinemax.com",
     movie: "Inside Out 2",
     date: "Sun 22 Nov, 15:00",
     seats: "C3",
+    seatList: ["C3"],
     total: 90,
     status: "Cancelled",
   },
+  ...[
+    ["BK-1031", "Dune: Part Two", "Fri 27 Nov, 21:00", ["D3", "D4", "D5"], 450],
+    ["BK-1033", "Dune: Part Two", "Sat 28 Nov, 18:00", ["A1", "A2"], 240],
+    ["BK-1035", "Oppenheimer", "Sat 28 Nov, 19:30", ["C4", "C5", "C6", "C7"], 520],
+    ["BK-1038", "Interstellar", "Sun 29 Nov, 17:00", ["E2", "E3"], 220],
+  ].map(([id, movie, date, seatList, total]) => ({
+    id,
+    ticketId: "TK-" + id.slice(3),
+    paymentId: "PAY-" + id.slice(3),
+    showId: null,
+    userEmail: "guest@mail.com",
+    movie,
+    date,
+    seats: seatList.join(", "),
+    seatList,
+    total,
+    status: "Confirmed",
+  })),
 ];
 export const promoCodes = { CINEMA10: 10, STUDENT20: 20 };
-export const report = {
-  revenue: 48250,
-  bookings: 412,
-  occupancy: 71,
-  perMovie: [
-    ["Dune: Part Two", 18400],
-    ["The Batman", 11200],
-    ["Oppenheimer", 8900],
-    ["Inside Out 2", 5750],
-    ["Interstellar", 4000],
-  ],
+// Demo accounts (sample data only, the real users come from the backend later).
+export const users = [
+  { name: "Demo Customer", email: "demo@cinemax.com", phone: "", password: "demo12345", role: "customer" },
+  { name: "Admin", email: "admin@cinemax.com", phone: "", password: "admin12345", role: "admin" },
+];
+export const seedHalls = [
+  { name: "Hall 1", capacity: 40 },
+  { name: "Hall 2", capacity: 40 },
+  { name: "Hall 3", capacity: 40 },
+];
+export const SEAT_COLS = 8;
+export const rowLetters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+// All seat ids of a hall: rows of 8, the last row may be shorter.
+export const seatIds = (capacity) =>
+  Array.from({ length: capacity }, (_, i) => rowLetters[Math.floor(i / SEAT_COLS)] + ((i % SEAT_COLS) + 1));
+// Sample "already taken" seats, different for each show (the backend will return the real ones).
+export const sampleTaken = (showId, capacity = 40) => {
+  const ids = seatIds(capacity);
+  let x = showId * 9301 + 49297;
+  const out = new Set();
+  while (out.size < Math.min(8, ids.length)) {
+    x = (x * 9301 + 49297) % 233280;
+    out.add(ids[x % ids.length]);
+  }
+  return [...out];
 };
