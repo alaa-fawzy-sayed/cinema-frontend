@@ -1,0 +1,68 @@
+/* forms */
+input,
+select {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--s2);
+  color: var(--txt);
+  margin-top: 6px;
+  font:
+    14px Inter,
+    sans-serif;
+  transition: 0.2s;
+}
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.2);
+}
+label {
+  display: block;
+  margin-bottom: 14px;
+  color: var(--mut);
+  font-size: 13px;
+  font-weight: 600;
+}
+.form {
+  max-width: 440px;
+  margin: 0 auto;
+}
+.nomargin {
+  margin: 0;
+}
+.form h2 {
+  font-size: 26px;
+}
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.card {
+  background: linear-gradient(180deg, var(--s1), #0e0e15);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 22px;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 8px;
+  padding: 3px 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.badge.rating {
+  background: rgba(0, 0, 0, 0.6);
+  color: var(--gold);
+  backdrop-filter: blur(4px);
+}

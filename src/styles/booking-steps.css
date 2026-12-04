@@ -1,0 +1,129 @@
+/* steps */
+.steps {
+  display: flex;
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+}
+.steps li {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--s1);
+  border: 1px solid var(--line);
+  color: var(--mut);
+  font-size: 14px;
+  font-weight: 600;
+}
+.steps i {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--s2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-style: normal;
+  font-size: 12px;
+}
+.steps li.on {
+  color: #fff;
+  border-color: var(--red);
+  background: rgba(225, 29, 72, 0.1);
+}
+.steps li.on i {
+  background: var(--red);
+}
+.steps li.done {
+  color: var(--ok);
+}
+.steps li.done i {
+  background: rgba(52, 211, 153, 0.18);
+  color: var(--ok);
+}
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 20px;
+  align-items: start;
+}
+.two-col.pay {
+  grid-template-columns: 1fr 1fr;
+}
+.sidebar {
+  position: sticky;
+  top: 84px;
+}
+.sidebar h3 {
+  margin-bottom: 12px;
+}
+.mini {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.mini .poster {
+  width: 70px;
+  border-radius: 8px;
+}
+.mini h3 {
+  margin: 0 0 4px;
+  font-size: 17px;
+}
+.mini p {
+  margin: 0;
+  font-size: 13px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.mini.big .poster {
+  width: 110px;
+}
+.mini.big h2 {
+  font-size: 24px;
+}
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 14px 0;
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0;
+}
+.total {
+  font-size: 20px;
+  font-weight: 800;
+}
+.total span:last-child {
+  color: var(--gold);
+}
+.promo {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 22px;
+  background: var(--s2);
+  border-radius: 12px;
+  padding: 8px 12px;
+}
+.promo svg {
+  color: var(--gold);
+  flex: none;
+}
+.promo input {
+  margin: 0;
+  border: 0;
+  background: transparent;
+}
+.promo input:focus {
+  box-shadow: none;
+}

@@ -1,0 +1,56 @@
+/* auth */
+.auth {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  max-width: 900px;
+  margin: 20px auto;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--s1);
+}
+.auth-art {
+  padding: 40px;
+  background: linear-gradient(160deg, #7f1d3a, #1b0b16 70%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+.auth-art svg {
+  color: var(--gold);
+}
+.auth-art h2 {
+  font-family: "Bebas Neue", sans-serif;
+  font-weight: 400;
+  font-size: 42px;
+  letter-spacing: 1px;
+}
+.auth-art p {
+  color: #e5c9d3;
+  margin: 0 0 12px;
+}
+.auth-art ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+}
+.auth-art li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.auth-art li svg {
+  color: var(--ok);
+}
+.auth .card {
+  border: 0;
+  border-radius: 0;
+  background: var(--s1);
+  max-width: none;
+  padding: 40px;
+}

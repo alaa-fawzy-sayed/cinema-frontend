@@ -1,0 +1,87 @@
+/* ticket */
+.ticket {
+  display: grid;
+  grid-template-columns: 150px 1fr 190px;
+  max-width: 820px;
+  margin: 0 auto 18px;
+  background: linear-gradient(135deg, #1a1a25, #12121a);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+}
+.t-poster .poster {
+  height: 100%;
+  aspect-ratio: auto;
+  min-height: 230px;
+}
+.t-main {
+  padding: 26px;
+}
+.t-main h2 {
+  font-family: "Bebas Neue", sans-serif;
+  font-weight: 400;
+  font-size: 38px;
+  letter-spacing: 1px;
+}
+.t-grid {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  gap: 16px;
+  margin: 16px 0;
+  justify-content: start;
+}
+.t-grid small {
+  display: block;
+  color: var(--mut);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.t-grid b {
+  font-size: 16px;
+}
+.t-qr {
+  border-left: 2px dashed rgba(255, 255, 255, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px;
+  position: relative;
+}
+.t-qr::before,
+.t-qr::after {
+  content: "";
+  position: absolute;
+  left: -12px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--bg);
+}
+.t-qr::before {
+  top: -11px;
+}
+.t-qr::after {
+  bottom: -11px;
+}
+.qr {
+  display: grid;
+  grid-template-columns: repeat(21, 6px);
+  background: #fff;
+  padding: 8px;
+  border-radius: 8px;
+}
+.qr i {
+  width: 6px;
+  height: 6px;
+}
+.qr i.b {
+  background: #000;
+}
+.t-qr small {
+  color: var(--mut);
+}

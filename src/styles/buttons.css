@@ -1,0 +1,52 @@
+/* buttons */
+.btn {
+  background: linear-gradient(135deg, var(--red), var(--red2));
+  color: #fff;
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 20px;
+  font:
+    600 14px Inter,
+    sans-serif;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 6px 18px rgba(225, 29, 72, 0.28);
+  transition: 0.2s;
+}
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(225, 29, 72, 0.4);
+}
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+.btn.small {
+  padding: 7px 14px;
+  font-size: 13px;
+  border-radius: 9px;
+}
+.btn.block {
+  width: 100%;
+  margin-top: 12px;
+  padding: 13px;
+}
+.btn.ghost {
+  background: transparent;
+  border: 1px solid var(--line);
+  box-shadow: none;
+  color: var(--txt);
+}
+.btn.ghost:hover:not(:disabled) {
+  background: var(--s2);
+}
+.btn.danger {
+  background: rgba(225, 29, 72, 0.16);
+  color: #fb7185;
+  box-shadow: none;
+  border: 1px solid rgba(225, 29, 72, 0.3);
+}

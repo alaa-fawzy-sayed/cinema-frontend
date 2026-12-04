@@ -1,0 +1,17 @@
+/* Styles are split by area. The order matters (later files can override earlier ones). */
+@import "./styles/base.css";
+@import "./styles/navbar.css";
+@import "./styles/buttons.css";
+@import "./styles/forms.css";
+@import "./styles/auth.css";
+@import "./styles/home.css";
+@import "./styles/cards.css";
+@import "./styles/showtimes.css";
+@import "./styles/booking-steps.css";
+@import "./styles/seats.css";
+@import "./styles/payment.css";
+@import "./styles/ticket.css";
+@import "./styles/tables.css";
+@import "./styles/admin.css";
+@import "./styles/responsive.css";
+@import "./styles/print.css";

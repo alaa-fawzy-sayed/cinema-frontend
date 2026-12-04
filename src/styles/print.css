@@ -1,0 +1,12 @@
+@media print {
+  .navbar,
+  .footer,
+  .steps,
+  .btn,
+  .center small {
+    display: none;
+  }
+  body {
+    background: #fff;
+  }
+}

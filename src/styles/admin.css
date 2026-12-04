@@ -1,0 +1,107 @@
+/* admin */
+.tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 22px;
+  background: var(--s1);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 5px;
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.tabs a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  color: var(--mut);
+  border-radius: 9px;
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.tabs a.active {
+  background: var(--red);
+  color: #fff;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.stat svg {
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+.stat small {
+  color: var(--mut);
+}
+.stat b {
+  font-size: 28px;
+}
+.addbar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 12px 0 18px;
+}
+.addbar input,
+.addbar select {
+  width: auto;
+  flex: 1;
+  min-width: 120px;
+  margin: 0;
+}
+.price {
+  width: 100px;
+  margin: 0;
+  padding: 8px 10px;
+}
+.barrow {
+  display: grid;
+  grid-template-columns: 150px 1fr 70px;
+  gap: 14px;
+  align-items: center;
+  margin: 12px 0;
+  font-size: 14px;
+}
+.barbg {
+  background: var(--s2);
+  border-radius: 8px;
+  height: 12px;
+}
+.barfill {
+  background: linear-gradient(90deg, var(--red), var(--gold));
+  height: 100%;
+  border-radius: 8px;
+}
+.card + .card {
+  margin-top: 16px;
+}
+.footer {
+  border-top: 1px solid var(--line);
+  padding: 26px 20px;
+  text-align: center;
+  color: var(--mut);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+  font-size: 14px;
+}
+.footer div {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.footer b {
+  color: var(--red);
+}

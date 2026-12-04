@@ -1,0 +1,82 @@
+/* navbar */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(9, 9, 13, 0.78);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.navwrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+}
+.brand {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 28px;
+  letter-spacing: 2px;
+  color: #fff;
+}
+.brand b {
+  color: var(--red);
+}
+.brand svg {
+  color: var(--red);
+}
+.navbar nav {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.navbar nav a:not(.btn) {
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: var(--mut);
+  font-weight: 600;
+  font-size: 14px;
+  transition: 0.2s;
+}
+.navbar nav a:not(.btn):hover {
+  color: #fff;
+  background: var(--s2);
+}
+.navbar nav a.active:not(.btn) {
+  color: #fff;
+  background: var(--s2);
+}
+.user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--txt);
+  margin: 0 6px;
+}
+.avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--red), #f59e0b);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 13px;
+}
+.burger {
+  display: none;
+  background: none;
+  border: 0;
+  color: #fff;
+  cursor: pointer;
+}

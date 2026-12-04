@@ -1,0 +1,127 @@
+// Sample data. Later, KAN-69 (Database Access Layer) APIs replace this file.
+export const movies = [
+  {
+    id: 1,
+    title: "Dune: Part Two",
+    genre: "Sci-Fi",
+    duration: 166,
+    rating: 8.6,
+    year: "2024",
+    tagline: "The war for Arrakis begins.",
+    c1: "#7a3b12",
+    c2: "#e8a85a",
+    motif: "planet",
+    description:
+      "Paul Atreides unites with the Fremen to take revenge on those who destroyed his family, while facing a choice between the love of his life and the fate of the universe.",
+  },
+  {
+    id: 2,
+    title: "The Batman",
+    genre: "Action",
+    duration: 176,
+    rating: 7.8,
+    year: "2022",
+    tagline: "Unmask the truth.",
+    c1: "#0b132b",
+    c2: "#3a506b",
+    motif: "city",
+    description:
+      "Batman ventures into Gotham's underworld as a killer leaves a trail of cryptic clues for the world's greatest detective.",
+  },
+  {
+    id: 3,
+    title: "Inside Out 2",
+    genre: "Animation",
+    duration: 96,
+    rating: 7.7,
+    year: "2024",
+    tagline: "Make room for new emotions.",
+    c1: "#5b2a86",
+    c2: "#f6a6d6",
+    motif: "bubbles",
+    description: "Riley enters her teenage years and new emotions arrive at Headquarters, shaking everything up.",
+  },
+  {
+    id: 4,
+    title: "Oppenheimer",
+    genre: "Drama",
+    duration: 180,
+    rating: 8.4,
+    year: "2023",
+    tagline: "The world forever changes.",
+    c1: "#5c1010",
+    c2: "#f08a3c",
+    motif: "beam",
+    description: "The story of J. Robert Oppenheimer and the creation of the atomic bomb.",
+  },
+  {
+    id: 5,
+    title: "Interstellar",
+    genre: "Sci-Fi",
+    duration: 169,
+    rating: 8.7,
+    year: "2014",
+    tagline: "Mankind was born on Earth. It was never meant to die here.",
+    c1: "#06202b",
+    c2: "#2e9aa6",
+    motif: "planet",
+    description: "A team of explorers travels through a wormhole in space in an attempt to ensure humanity's survival.",
+  },
+  {
+    id: 6,
+    title: "Spider-Verse",
+    genre: "Animation",
+    duration: 140,
+    rating: 8.5,
+    year: "2023",
+    tagline: "It's about time.",
+    c1: "#7a0f2b",
+    c2: "#ff5d8f",
+    motif: "bubbles",
+    description: "Miles Morales catapults across the Multiverse and meets a team of Spider-People.",
+  },
+];
+export const shows = [
+  { id: 101, movieId: 1, hall: "Hall 1", date: "Sat 5 Dec", time: "18:00", price: 120 },
+  { id: 102, movieId: 1, hall: "Hall 2", date: "Sat 5 Dec", time: "21:00", price: 150 },
+  { id: 103, movieId: 1, hall: "Hall 1", date: "Sun 6 Dec", time: "16:00", price: 100 },
+  { id: 104, movieId: 2, hall: "Hall 3", date: "Sat 5 Dec", time: "20:00", price: 130 },
+  { id: 105, movieId: 3, hall: "Hall 2", date: "Sat 5 Dec", time: "15:00", price: 90 },
+  { id: 106, movieId: 4, hall: "Hall 1", date: "Sun 6 Dec", time: "19:30", price: 130 },
+  { id: 107, movieId: 5, hall: "Hall 3", date: "Sun 6 Dec", time: "17:00", price: 110 },
+  { id: 108, movieId: 6, hall: "Hall 2", date: "Sun 6 Dec", time: "14:00", price: 90 },
+];
+export const takenSeats = ["A3", "A4", "B5", "C2", "C6", "D4", "E1", "E2"];
+export const seatRows = ["A", "B", "C", "D", "E"];
+export const seatCols = [1, 2, 3, 4, 5, 6, 7, 8];
+export const history = [
+  {
+    id: "BK-1042",
+    movie: "The Batman",
+    date: "Sat 28 Nov, 20:00",
+    seats: "B4, B5",
+    total: 260,
+    status: "Confirmed",
+  },
+  {
+    id: "BK-1017",
+    movie: "Inside Out 2",
+    date: "Sun 22 Nov, 15:00",
+    seats: "C3",
+    total: 90,
+    status: "Cancelled",
+  },
+];
+export const promoCodes = { CINEMA10: 10, STUDENT20: 20 };
+export const report = {
+  revenue: 48250,
+  bookings: 412,
+  occupancy: 71,
+  perMovie: [
+    ["Dune: Part Two", 18400],
+    ["The Batman", 11200],
+    ["Oppenheimer", 8900],
+    ["Inside Out 2", 5750],
+    ["Interstellar", 4000],
+  ],
+};
